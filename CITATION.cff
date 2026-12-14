@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Mingulov
     given-names: Denis
+    orcid: "https://orcid.org/0009-0006-7509-2685"
 repository-code: "https://github.com/mingulov/math"
 url: "https://github.com/mingulov/math"
 license:
