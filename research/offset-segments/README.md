@@ -23,18 +23,20 @@ Arbitrary query ranges need local catalogs at every scale. The interval length p
 
 * **[Lean 4](formal/).** From raw inputs, `all_offsets_index` proves exact winners, changes, at most n records, a logarithmic search budget and a 25n abstract iteration meter. This is not a native instruction count. [`Search.Wire.range_index`](formal/FormalResearch/Discrete/OffsetFinite.lean) proves exact scores and both tie breaks for every legal range from a finite index of prefix sums, a height and trees of Boolean lists. It bounds their logical bit count, directory entries, tree nodes, root search fuel and visits. Constant-time access to these bits, physical space and the complete time bounds remain paper proofs.
 * **[Range model](range/).** Exact Python implementation with packed bit streams, no stored real breakpoints after construction. A finite audit compared 909,840 answers, including endpoint ties, with independent enumeration and scans. Python's object sizes and timing do not measure theoretical RAM use.
+* **[Native range index](range/NATIVE.md).** Header-only GNU C++17 for signed 32-bit entries and rational prices, with a packed word layout and no stored activation keys. Returns the exact scaled score and both endpoints. Includes a comparison against explicit catalogs: the packed index saves space on dense examples, not on all inputs. This implementation is not verified by Lean.
 * **[KOI 2025 solvers](contest/).** Standalone [GNU C++17](contest/solve.cpp) and [Python 3](contest/solve.py) for whole-array scores. The judge shift is **X = −α**. The [editorial baseline](contest/editorial.cpp) is an independent implementation. All three matched the official 154 cases, 132,005,433 answers each, byte for byte. No online submission. [Raw measurements, limitations and commands](bench/).
 * **[Source map](PRIOR-ART.md).** Published and extended versions, problem variants, earlier geometric implications, exact model, related techniques and limits of the search.
 
 ## Reproduce
 
-From this result directory, with GNU Make, g++ and Python 3 (tests run with 3.12):
+From this result directory, on Linux x86-64 with GNU Make, g++ and Python 3 (tests run with 3.12):
 
 ~~~sh
 make check                          # build solvers, small exact differential checks
 make sanitize                       # C++ AddressSanitizer and UndefinedBehaviorSanitizer
 python3 bench/report.py --check      # five archived run logs and 28 published rows
-make contest-full range-full         # larger generated audits, not the KOI archive
+make contest-full range-full native-full  # larger generated audits, not the KOI archive
+python3 bench/native.py --replay     # range benchmark answers, not historical timings
 python3 paper/build.py               # requires TeX; produces PDF and self-contained sources
 python3 artifact.py --archive        # checked ZIP of this result, two licenses and CI
 ~~~
