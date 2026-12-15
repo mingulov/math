@@ -55,9 +55,12 @@ def compile_pdf(folder, name, bib):
         run(folder, ["bibtex", name])
         if "Warning--" in (folder / (name + ".blg")).read_text(errors="replace"):
             raise SystemExit(f"Check {name} bibliography")
-    for _ in range(2):
+    # At least two passes, then rerun (bounded) until labels and pages settle.
+    for passes in range(1, 5):
         run(folder, latex)
-    log = (folder / (name + ".log")).read_text(errors="replace")
+        log = (folder / (name + ".log")).read_text(errors="replace")
+        if passes >= 2 and not re.search(r"Rerun to get|Label\(s\) may have changed", log):
+            break
     warnings = re.findall(r"^.*(?:Overfull|undefined references|undefined citations|"
                           r"Rerun to get|Label\(s\) may have changed|multiply defined).*$",
                           log, re.M | re.I)

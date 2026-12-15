@@ -7,11 +7,12 @@ arithmetic and logarithmic-bit integer words. A threshold path captures
 all shortest optimizers in a laminar family and gives a direct linear fixed-block construction, a bound
 also implied by earlier constrained Minkowski sums. For arbitrary
 ranges, sampling the shallower origin of each pair in a fractional
-cascade permits direct decoding from packed integers and two local
-witnesses. Lean checks the exact answers and the build, peak-space,
+cascade lets each sampled key be recomputed directly from packed
+integers, using one local record and its predecessor. Lean checks the exact answers and the build, peak-space,
 and query bounds in a charged RAM model with stated primitive
-contracts. In the separate whole-array KOI workload the linear
-C++ solver beats our editorial baseline on the measured largest cases.
+contracts. On the separate whole-array task from the 2025 Korean
+Olympiad in Informatics (KOI), the linear C++ solver beats our
+editorial baseline on the measured largest cases.
 For arbitrary ranges, packing saves storage on dense catalogs in
 a comparison with independently implemented Jo--K\"oppl-style indexes,
 but need not speed up queries.

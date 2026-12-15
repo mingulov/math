@@ -1,6 +1,8 @@
-# Sequence and Queries 46: whole-array scores
+# Sequence and Queries (수열과 쿼리): whole-array scores
 
-[KOI 2025, second round, high school problem 3 / middle school problem 4](https://assets.koi.or.kr/koi/2025/2/problems/seqquery.pdf) · [Koo's official solution](https://assets.koi.or.kr/koi/2025/2/solutions/seqquery.pdf) · [QOJ 16599](https://qoj.ac/problem/16599) · [BOJ 34208](https://www.acmicpc.net/problem/34208).
+[KOI 2025, second round, problem statement](https://assets.koi.or.kr/koi/2025/2/problems/seqquery.pdf) · [Koo's official solution](https://assets.koi.or.kr/koi/2025/2/solutions/seqquery.pdf) · [QOJ 16599](https://qoj.ac/problem/16599) · [BOJ 34208](https://www.acmicpc.net/problem/34208).
+
+BOJ lists it as *수열과 쿼리 46* (its series number), high school problem 3 and middle school problem 4; the solver headers keep that name because the archived benchmark logs pin their hashes.
 
 **Use [solve.cpp](solve.cpp) (GNU C++17) for a tight time limit.** [solve.py](solve.py) is a standalone Python 3.8+ alternative. No packages or files besides the one selected are needed. Neither program has been submitted to a judge. The QOJ page listed 3 s / 1024 MB, BOJ 3 s / 2048 MB when checked on 14 December 2026. Language adjustments and hardware may differ. See [measurements](../bench/README.md).
 

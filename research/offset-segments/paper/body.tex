@@ -74,7 +74,7 @@ Setting and source & Construction & Retained words & Query\\
 \midrule
 Whole, Sakai~\cite[Thm.~9]{sakai}
  & \(O(n\log^2 n)\) & \(O(n)\) & \(O(\log n)\)\\
-Whole, KOI 2025 editorial
+Whole, Koo's KOI editorial~\cite{koisolution}
  & \(O(n\log n)\) & \(O(n)\)\rlap{\(^*\)} & \(O(\log n)\)\\
 Whole, Section~\ref{sec:block} (also follows from~\cite{beh})
  & \(O(n)\) & \(O(n)\) & \(O(\log n)\)\\
@@ -98,17 +98,17 @@ with the linear block solver implied by~\cite{beh}.
 
 \paragraph*{Related work and scope.}
 Sakai~\cite[Section~2, Theorem~9]{sakai} allows the empty segment and
-arbitrary ties. His Section~3.2 already gives a laminar candidate
+arbitrary ties. Section~3.2 of that paper already gives a laminar candidate
 tree by recursively removing positions, then reduces by length and
-takes a hull. For his output convention one can compare our answer
+takes a hull. For that output convention one can compare our answer
 with zero. Here two directional densities per \emph{cut} suffice:
-the resulting path certifies \emph{every} shortest nonempty optimum. The 2025 Korean Olympiad in Informatics (KOI) asks only for
-whole-array integer scores. Koo's editorial uses divide and conquer on
-prefix indices, hull merging and a final reduction by length.\footnote{%
-Jaehyun Koo, KOI 2025, second round, \emph{Sequence and Queries}
-(Korean), \href{https://assets.koi.or.kr/koi/2025/2/solutions/seqquery.pdf}{official
-solution}, pp.~1--2, subtasks 6--7 and Remark~2;
-\href{https://assets.koi.or.kr/koi/2025/2/problems/seqquery.pdf}{problem statement}.}
+the resulting path certifies \emph{every} shortest nonempty optimum.
+The 2025 Korean Olympiad in Informatics (KOI) task~\cite{koiproblem}
+asks only for whole-array integer scores. Koo's official
+solution~\cite[pp.~1--2, subtasks 6--7]{koisolution} uses divide and
+conquer on prefix indices, hull merging and a final reduction by length.
+Its Remark~2 already notes that this improves Sakai's preprocessing
+time to \(O(n\log n)\) with the same space and query time.
 A stronger geometric starting point predates both. We explain below why
 Bernholt, Eisenbrand and Hofmeister~\cite{beh} already imply the linear
 single-array bound. We claim no priority for that asymptotic bound.
@@ -716,6 +716,8 @@ The companion artifact
 a pinned Mathlib, a packed range model, solvers, tests and run logs.
 
 \paragraph*{Formal statements.}
+Lean names below are relative to the namespace
+\texttt{FormalResearch.\allowbreak Discrete.\allowbreak Offset}.
 From raw entries and \(n>0\), \texttt{all\_offsets\_index} proves
 the canonical whole-array answer against literal adjusted sums at
 every real offset, the exact change keys, at most \(n\) records
@@ -820,7 +822,7 @@ crossover.
 The native default and main theorem do not depend on this experiment.
 
 \paragraph*{Whole-array KOI application.}
-This task does not vary the interval. It uses an additive integer shift \(X=-\alpha\), with
+This task~\cite{koiproblem} does not vary the interval. It uses an additive integer shift \(X=-\alpha\), with
 \(n,q\le10^6\) and \(|x_i|,|X|\le10^9\). The C++ implementation
 compares densities by signed 128-bit products. A Python variant
 retains only integer positivity thresholds. A block with sum \(s\)
@@ -849,14 +851,16 @@ decompression and checking were untimed. No online submission was made.
 These measurements concern the fixed block only, not the Jo--K\"oppl range comparison.
 
 \paragraph*{Use of generative AI.}
-OpenAI ChatGPT agents contributed substantially to the research,
-not only to editing. Their roles included exploring formulations,
+OpenAI's GPT-6.3 Astra model (API identifier \texttt{gpt-6.3-astra}),
+used through ChatGPT agents in December 2026, contributed substantially
+to the research, not only to editing. Their roles included exploring formulations,
 proposing and revising the path and compression arguments, searching
 for prior results, checking reductions against source texts, writing
 and extending Lean proofs, implementing the solvers and packed model,
 designing tests, running comparisons, preparing reproducibility files
 and drafting the manuscript. Bibliographic fields were imported from
-publisher and registration records. Formal replay and differential
+publisher and registration records; the two KOI entries were
+transcribed from the official documents. Formal replay and differential
 checks do not establish priority, verify this entire manuscript or
 substitute for human judgment. This preprint has not undergone
 formal peer review; the author takes full responsibility for the
