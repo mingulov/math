@@ -8,7 +8,7 @@ A public collection of independent mathematical research by [Denis Mingulov](htt
 
 Each project in [research/](research/) has its own statement, proofs, references and reproducibility instructions.
 
-- [Linear-Space Range Maximum-Sum Segment Queries with Offsets](research/offset-segments/) · [Preprint](research/offset-segments/paper/offset.pdf) · [DOI](https://doi.org/10.5281/zenodo.25244592) · [Lean 4](research/offset-segments/formal/) · [KOI solvers](research/offset-segments/contest/)
+- [Linear-Space Range Maximum-Sum Segment Queries with Offsets](research/offset-segments/) · [Preprint](research/offset-segments/paper/offset.pdf) · [DOI](https://doi.org/10.5281/zenodo.25244591) · [Lean 4](research/offset-segments/formal/) · [KOI solvers](research/offset-segments/contest/)
 
 Formal verification, computational evidence, and informal proofs are distinguished from one another. Machine-checked correctness does not establish scientific novelty or replace peer review.
 
