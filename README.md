@@ -6,7 +6,9 @@ A public collection of independent mathematical research by [Denis Mingulov](htt
 
 ## Research
 
-Results will be added individually as they are ready for public release. Each contribution should include a precise statement, assumptions, proofs, references to related work, and reproducibility instructions where applicable.
+Each project in [research/](research/) has its own statement, proofs, references and reproducibility instructions.
+
+- [Linear-Space Range Maximum-Sum Segment Queries with Offsets](research/offset-segments/) · [Preprint](research/offset-segments/paper/offset.pdf) · [Lean 4](research/offset-segments/formal/) · [KOI solvers](research/offset-segments/contest/)
 
 Formal verification, computational evidence, and informal proofs are distinguished from one another. Machine-checked correctness does not establish scientific novelty or replace peer review.
 

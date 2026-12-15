@@ -6,7 +6,7 @@
 
 ## Contract and example
 
-Read `N Q`, then N array values and Q **additive** shifts X, all whitespace-separated integers. Both counts are in [1, 1,000,000]; values and shifts have absolute value at most 1,000,000,000. For each X, on its own line print the maximum sum of a **nonempty** contiguous interval after adding X to each element. Queries are independent. In subtractive offset notation, **α = −X**. No range endpoints are in the input.
+Read `N Q`, then N array values and Q **additive** shifts X, all whitespace-separated integers. Both counts are in [1, 1,000,000]; values and shifts have absolute value at most 1,000,000,000. For each X, on its own line print the maximum sum of a **nonempty** contiguous interval after adding X to each element. Queries are independent. In the [paper](../paper/offset.pdf), **α = −X**. No range endpoints are in the input.
 
 ```sh
 # From the result directory
