@@ -704,7 +704,7 @@ records, which take words, not bits.
 
 \section{Methods, verification and limits}\label{sec:methods}
 
-The \href{https://github.com/mingulov/math/pull/2}{companion artifact}
+The \href{https://github.com/mingulov/math}{companion artifact}
 (\texttt{research/offset-segments}) includes Lean 4.33.0 proofs with
 a pinned Mathlib, a packed range model, solvers, tests and run logs.
 
@@ -741,7 +741,7 @@ charges. It does not certify C++ or time Lean evaluation.
 Fresh kernel replay passed. The axiom audit admitted only propositional
 extensionality, classical choice and quotient soundness.
 
-\paragraph*{Range experiments.}
+\paragraph*{Exact range checks.}
 An exact Python model writes the bit fields, discards explicit keys
 and probes the resulting representation. On every ternary array
 over \(\{-1,0,1\}\) of lengths 1 through 7 and every subrange,
@@ -755,8 +755,36 @@ were checked against their explicit keys. These are finite checks;
 Python objects and arbitrary-precision arithmetic are not measurements
 of word-RAM space or time.
 
-\paragraph*{An integer application.}
-The KOI task uses an additive integer shift \(X=-\alpha\), with
+\paragraph*{Native arbitrary-range comparison.}
+We timed the packed C++ index against tight explicit catalogs using
+the same local construction, and an independent Jo--K\"oppl-style index.
+The latter uses two threshold trees for anchored queries, explicit
+unrestricted catalogs and the summary joins of~\cite[Theorem~7]{extended}.
+One builder uses the same linear local envelopes as the packed
+index; the other constructs Sakai's split forests and enumerates
+deletion vertices, retaining signed, nonempty representatives.
+This is not a literal replay of the published endpoint
+dynamic program~\cite[Theorem~8]{swat}. All timed methods implement
+the same ties, with common padding and a common leaf cutoff.
+Positive, zero and signed-offset workloads are measured separately.
+
+At \(n=2^{20}\), packing used \(3.51\)--\(7.18\) times less retained
+storage than the two JK variants on four families with dense catalogs,
+but not on flat or random arrays. On the strictly positive mixed-range
+workload of 32,768 queries at that size, packed build plus query time
+was lower in all 30 pairs against the Sakai-built variant. Median query
+time alone was higher on five of six families. Replacing the local
+builder with the shared linear one reverses the combined-time result
+on those positive workloads by paired median. Thus the practical
+answer depends on the builder, density, range geometry, and query
+count, not just \(n\). On notched arrays with \(n=2^{14}\), packed and
+Sakai-built total times were 17.19 and 25.20 ms at 1,024 queries, but
+80.86 and 49.83 ms at 32,768. The raw trials, retained bytes and peak RSS
+measurements, scan and exact differential controls, and paired
+break-even intervals are in \texttt{bench/CROSSOVER.md} and its data.
+
+\paragraph*{Whole-array KOI application.}
+This task does not vary the interval. It uses an additive integer shift \(X=-\alpha\), with
 \(n,q\le10^6\) and \(|x_i|,|X|\le10^9\). The C++ implementation
 compares densities by signed 128-bit products. A Python variant
 retains only integer positivity thresholds. A block with sum \(s\)
@@ -782,7 +810,7 @@ and Python, respectively. These are end-to-end wall times including
 file I/O on one pinned logical CPU of an AMD EPYC 9V45 cloud host,
 GCC 14.2 at \texttt{-O2} and CPython 3.12.16. Process order rotated;
 decompression and checking were untimed. No online submission was made.
-These measurements concern the fixed-block application only.
+These measurements concern the fixed block only, not the Jo--K\"oppl range comparison.
 
 \paragraph*{Use of generative AI.}
 OpenAI ChatGPT agents contributed substantially to the research,

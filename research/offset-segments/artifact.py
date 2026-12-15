@@ -17,8 +17,14 @@ Makefile
 PRIOR-ART.md
 README.md
 artifact.py
+bench/CROSSOVER.md
 bench/README.md
 bench/build-dominated.json
+bench/crossover-spots.json
+bench/crossover.cpp
+bench/crossover.json
+bench/crossover.py
+bench/crossover_spots.py
 bench/full.json
 bench/generate.py
 bench/native.cpp
@@ -27,6 +33,7 @@ bench/native.py
 bench/official-san.json
 bench/official.json
 bench/official.py
+bench/range_baselines.hpp
 bench/report.py
 bench/run.py
 bench/sanitized.json
@@ -123,6 +130,7 @@ range/index.hpp
 range/packed_bits.hpp
 tests/contest.py
 tests/native.cpp
+tests/range_baselines.cpp
 tests/range_index.py
 """.strip().splitlines()
 SHARED = (".github/workflows/offset-segments.yml", "LICENSE", "LICENSE-CC-BY-4.0")

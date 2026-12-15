@@ -40,6 +40,11 @@ Write N for the least power of two ≥ n, H = log₂ N. Build a balanced tree ov
 
 The first four changes preserve the paper’s asymptotic bounds with its word-model primitives. The depth-first build keeps only the promoted lists of finished siblings along its recursion path, with geometrically decreasing size bounds. A query does one binary search, visits at most 4H+1 nodes, uses at most H+3 root probes and two more per visited edge, and scans at most 2(B−1) fringe entries. The fixed constants in item 5 apply to this finite machine implementation. Timing and allocation measurements do **not** prove asymptotic bounds. The paper’s 137(H+1)N bit count and Lean’s logical bounds are not claims about these C++ allocations.
 
+For controlled comparisons with the same-builder explicit catalogs,
+an independently implemented Jo–Köppl v1 layout (two local builders)
+and a scan, see [range crossover measurements](../bench/CROSSOVER.md).
+These are separate from the original packed-versus-explicit trial archive.
+
 ## Reproduce
 
 From `research/offset-segments/`:
