@@ -710,8 +710,9 @@ records, which take words, not bits.
 
 \section{Methods, verification and limits}\label{sec:methods}
 
-The \href{https://github.com/mingulov/math}{companion artifact}
-(\texttt{research/offset-segments}) includes Lean 4.33.0 proofs with
+The companion artifact
+(\href{https://github.com/mingulov/math/tree/main/research/offset-segments}%
+{\texttt{research/offset-segments}}) includes Lean 4.33.0 proofs with
 a pinned Mathlib, a packed range model, solvers, tests and run logs.
 
 \paragraph*{Formal statements.}
@@ -743,7 +744,7 @@ bounds on a schedule, not measurements or native instruction counts.
 The RAM interpretation assumes unit-cost word operations and indexed
 updates, constant-time rank and select, and linear work and scratch
 per tape. The Lean tape uses a different rank/select layout from
-Lemma~\ref{lem:bits}. The theorem \texttt{RAM.range\_with\_builder}
+Lemma~\ref{lem:bits}. The theorem \texttt{Search.RAM.range\_with\_builder}
 sums the actual tape-builder calls: charge a uniform
 \(k(M+1)\) work and scratch on \(M\) bits, and the conservative bound
 scales by \(1+k\). This does not certify C++ or time Lean evaluation.
@@ -790,7 +791,9 @@ count, not just \(n\). On notched arrays with \(n=2^{14}\), packed and
 Sakai-built total times were 17.19 and 25.20 ms at 1,024 queries, but
 80.86 and 49.83 ms at 32,768. The raw trials, retained bytes and peak RSS
 measurements, scan and exact differential controls, and paired
-break-even intervals are in \texttt{bench/CROSSOVER.md} and its data.
+break-even intervals are in
+\href{https://github.com/mingulov/math/blob/main/research/offset-segments/bench/CROSSOVER.md}%
+{\texttt{bench/CROSSOVER.md}} and its data.
 
 \paragraph*{Optional guarded hybrid.}
 We also tested an opt-in implementation that chooses a sparse
@@ -811,7 +814,8 @@ On notched it kept packing: the root-sample control added 0.94 MiB and reduced
 the mixed median query time from 20.93 to 13.86 microseconds
 relative to the packed shortcut control. These are paired
 single-host experiments, with workloads and limits in
-\texttt{range/HYBRID.md}, not a speed bound or a universal
+\href{https://github.com/mingulov/math/blob/main/research/offset-segments/range/HYBRID.md}%
+{\texttt{range/HYBRID.md}}, not a speed bound or a universal
 crossover.
 The native default and main theorem do not depend on this experiment.
 
@@ -854,5 +858,6 @@ designing tests, running comparisons, preparing reproducibility files
 and drafting the manuscript. Bibliographic fields were imported from
 publisher and registration records. Formal replay and differential
 checks do not establish priority, verify this entire manuscript or
-substitute for human judgment. This research draft does not certify
-completion of the author's review or imply peer review.
+substitute for human judgment. This preprint has not undergone
+formal peer review; the author takes full responsibility for the
+final text and claims.
