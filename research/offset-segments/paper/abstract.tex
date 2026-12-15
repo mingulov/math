@@ -10,5 +10,6 @@ constrained Minkowski sums. To search many ranges without storing a word
 per breakpoint per level, we sample the shallower origin of each pair in
 a fractional cascade. The resulting depth bound permits direct decoding
 of any sampled breakpoint from packed integers and two local witnesses.
-A Lean formalization proves the answers and logical bit counts for a
-finite range index. The physical word-RAM bounds are proved separately.
+Lean verifies the answers of a packed range index and explicit bounds
+on construction work, peak space and query work in a charged RAM model.
+The primitive costs are assumptions, not timings of Lean programs.
