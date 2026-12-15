@@ -21,8 +21,9 @@ contest-check: all
 contest-full: all
 	$(PYTHON) tests/contest.py --depth 8 --random 1000
 
-sanitize: build/solve-san build/editorial-san build/native-san
+sanitize: build/solve-san build/editorial-san build/native-san build/range-baselines-san
 	build/native-san
+	build/range-baselines-san
 	$(PYTHON) tests/contest.py --no-python --depth 5 --random 200 --cpp build/solve-san --baseline build/editorial-san
 
 range-check:
@@ -47,4 +48,22 @@ native-check: build/native
 native-full: build/native
 	build/native --full
 
-check: contest-check range-check native-check
+BASELINES = tests/range_baselines.cpp bench/range_baselines.hpp range/index.hpp range/packed_bits.hpp
+
+.PHONY: range-baselines-check range-baselines-full
+build/range-baselines: $(BASELINES) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/range-baselines-san: $(BASELINES) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+
+range-baselines-check: build/range-baselines
+	build/range-baselines
+	$(PYTHON) bench/crossover.py --check
+	$(PYTHON) bench/crossover_spots.py
+	$(PYTHON) bench/crossover.py
+
+range-baselines-full: build/range-baselines
+	build/range-baselines --full
+
+check: contest-check range-check native-check range-baselines-check

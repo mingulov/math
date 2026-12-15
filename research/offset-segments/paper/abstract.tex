@@ -1,15 +1,17 @@
 Given a range and an offset, subtract the offset from each entry of
-the range and return a nonempty subinterval of maximum sum. We give a static index for arbitrary real arrays
-that uses \(O(n)\) words, takes \(O(n\log(n+1))\) deterministic time
+the range and return a nonempty subinterval of maximum sum. We give a static index for arbitrary real
+arrays that uses \(O(n)\) words, takes \(O(n\log(n+1))\) deterministic time
 to build, and returns the score and a shortest, leftmost witness in
 \(O(\log(n+1))\) worst-case time. We assume exact constant-time real
 arithmetic and logarithmic-bit integer words. A threshold path captures
-all shortest optimizers in a laminar family. It gives a direct linear
-construction for a fixed range, a bound also implied by earlier work on
-constrained Minkowski sums. To search many ranges without storing a word
-per breakpoint per level, we sample the shallower origin of each pair in
-a fractional cascade. The resulting depth bound permits direct decoding
-of any sampled breakpoint from packed integers and two local witnesses.
-Lean verifies the answers of a packed range index and explicit bounds
-on construction work, peak space and query work in a charged RAM model.
-The primitive costs are assumptions, not timings of Lean programs.
+all shortest optimizers in a laminar family and gives a direct linear fixed-block construction, a bound
+also implied by earlier constrained Minkowski sums. For arbitrary
+ranges, sampling the shallower origin of each pair in a fractional
+cascade permits direct decoding from packed integers and two local
+witnesses. Lean checks the exact answers and the build, peak-space,
+and query bounds in a charged RAM model with stated primitive
+contracts. In the separate whole-array KOI workload the linear
+C++ solver beats our editorial baseline on the measured largest cases.
+For arbitrary ranges, packing saves storage on dense catalogs in
+a comparison with independently implemented Jo--K\"oppl-style indexes,
+but need not speed up queries.

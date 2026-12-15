@@ -1,6 +1,6 @@
 # Measurements: whole-array scores
 
-These runs measure the KOI solvers only. See [native range benchmarks](../range/NATIVE.md#measurements) for arbitrary endpoints and rational prices.
+These runs measure the KOI solvers only. For arbitrary endpoints and rational prices, see the [five-method range comparison](CROSSOVER.md) and [original packed-versus-explicit experiment](../range/NATIVE.md#measurements).
 
 Linux x86-64, AMD EPYC 9V45 96-Core Processor, one logical CPU (2), GCC 14.2.0 (`-std=gnu++17 -O2` plus warnings), CPython 3.12.16. Cloud host, no exclusive-core or fixed-frequency guarantee. Five trials per cell, rotating process order. The generator and verification run in separate processes outside timing. File redirection on a memory-backed filesystem; no explicit cache flush. Each timed trial starts a fresh process, reads all input, constructs the index, performs the queries, writes every answer, then exits. Values are **median wall ms / maximum observed RSS MiB** (Linux wait4, KiB divided by 1024). The OS high-water mark can include process-launch overhead inherited from the Python driver. It is not a measurement of live algorithmic storage. Ratio = editorial C++ median / linear C++ median. The single-query run includes input parsing, startup and output: it is **not** a pure construction time.
 
