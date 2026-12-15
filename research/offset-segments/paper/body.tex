@@ -711,7 +711,7 @@ records, which take words, not bits.
 \section{Methods, verification and limits}\label{sec:methods}
 
 The companion artifact
-(\href{https://github.com/mingulov/math/tree/main/research/offset-segments}%
+(\href{https://github.com/mingulov/math/tree/offset-segments-v1/research/offset-segments}%
 {\texttt{research/offset-segments}}) includes Lean 4.33.0 proofs with
 a pinned Mathlib, a packed range model, solvers, tests and run logs.
 
@@ -794,7 +794,7 @@ Sakai-built total times were 17.19 and 25.20 ms at 1,024 queries, but
 80.86 and 49.83 ms at 32,768. The raw trials, retained bytes and peak RSS
 measurements, scan and exact differential controls, and paired
 break-even intervals are in
-\href{https://github.com/mingulov/math/blob/main/research/offset-segments/bench/CROSSOVER.md}%
+\href{https://github.com/mingulov/math/blob/offset-segments-v1/research/offset-segments/bench/CROSSOVER.md}%
 {\texttt{bench/CROSSOVER.md}} and its data.
 
 \paragraph*{Optional guarded hybrid.}
@@ -816,7 +816,7 @@ On notched it kept packing: the root-sample control added 0.94 MiB and reduced
 the mixed median query time from 20.93 to 13.86 microseconds
 relative to the packed shortcut control. These are paired
 single-host experiments, with workloads and limits in
-\href{https://github.com/mingulov/math/blob/main/research/offset-segments/range/HYBRID.md}%
+\href{https://github.com/mingulov/math/blob/offset-segments-v1/research/offset-segments/range/HYBRID.md}%
 {\texttt{range/HYBRID.md}}, not a speed bound or a universal
 crossover.
 The native default and main theorem do not depend on this experiment.
