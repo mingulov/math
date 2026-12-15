@@ -8,6 +8,8 @@ authors:
     affiliation: Independent Researcher
     orcid: "https://orcid.org/0009-0006-7509-2685"
 repository-code: "https://github.com/mingulov/math"
+doi: "10.5281/zenodo.25244592"
+version: "offset-segments-v1"
 license:
   - Apache-2.0
   - CC-BY-4.0
@@ -26,5 +28,9 @@ preferred-citation:
       affiliation: Independent Researcher
       orcid: "https://orcid.org/0009-0006-7509-2685"
   year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25244592"
+  publisher:
+    name: Zenodo
   repository-code: "https://github.com/mingulov/math"
   notes: "Research preprint. Source directory: research/offset-segments/paper."
