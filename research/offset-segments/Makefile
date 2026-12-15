@@ -21,9 +21,10 @@ contest-check: all
 contest-full: all
 	$(PYTHON) tests/contest.py --depth 8 --random 1000
 
-sanitize: build/solve-san build/editorial-san build/native-san build/range-baselines-san
+sanitize: build/solve-san build/editorial-san build/native-san build/range-baselines-san build/hybrid-san
 	build/native-san
 	build/range-baselines-san
+	build/hybrid-san
 	$(PYTHON) tests/contest.py --no-python --depth 5 --random 200 --cpp build/solve-san --baseline build/editorial-san
 
 range-check:
@@ -66,4 +67,21 @@ range-baselines-check: build/range-baselines
 range-baselines-full: build/range-baselines
 	build/range-baselines --full
 
-check: contest-check range-check native-check range-baselines-check
+HYBRID = tests/hybrid.cpp range/hybrid.hpp range/index.hpp range/packed_bits.hpp
+
+.PHONY: hybrid-check hybrid-full
+build/hybrid-test: $(HYBRID) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/hybrid-san: $(HYBRID) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+
+hybrid-check: build/hybrid-test
+	build/hybrid-test
+	$(PYTHON) bench/hybrid.py --check
+	$(PYTHON) bench/hybrid.py
+
+hybrid-full: build/hybrid-test
+	build/hybrid-test --full
+
+check: contest-check range-check native-check range-baselines-check hybrid-check
