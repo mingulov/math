@@ -1,6 +1,20 @@
 # Citation and archival preparation
 
-The [result citation](../CITATION.cff) names a preprint, not a conference paper. Include the exact public commit in citations to the code. Zenodo reserved the version DOI [10.5281/zenodo.25244592](https://doi.org/10.5281/zenodo.25244592) for the first record; it resolves only after the record is published. Publishing also creates an all-versions (concept) DOI, to be added here once known. No arXiv identifier has been assigned, and these scripts assign none.
+The [result citation](../CITATION.cff) names a preprint, not a conference paper. Include the exact public commit in citations to the code. No arXiv identifier has been assigned, and these scripts assign none.
+
+## Published record
+
+Version `offset-segments-v1` was published on Zenodo on 15 December 2026 as [record 25244592](https://zenodo.org/records/25244592). Version DOI [10.5281/zenodo.25244592](https://doi.org/10.5281/zenodo.25244592) identifies exactly these files; concept DOI [10.5281/zenodo.25244591](https://doi.org/10.5281/zenodo.25244591) resolves to the latest version. The files were built from tag [`offset-segments-v1`](https://github.com/mingulov/math/tree/offset-segments-v1). Zenodo lists the MD5 values; it does not store the SHA-256 values.
+
+| File | Bytes | MD5 | SHA-256 |
+| --- | ---: | --- | --- |
+| `offset.pdf` | 566,471 | `45758bc68eb3ce2e26dfdf7765e51fab` | `f3b0ef9379a292c1332024160fa54dfb257b42d6e72c723aac31c324f4f59dab` |
+| `arxiv-source.tar.gz` | 21,012 | `532a01450d2eaece4131180145296e4f` | `7ef0a6624acba30ec6b5e8d6395ce21059d7c6c82cce6ef709ed9081bb653d07` |
+| `offset-segments.zip` | 1,831,041 | `f843226d5474bb1239f39d17f8a75876` | `77bf1f4b996161977054ea944934e0daf234ffc1864e3d9159676a8f61d31aba` |
+
+The `SHA256SUMS` file at the root of the ZIP has SHA-256 `631e45e9469e9a62961a680b46ae53c077224c8f5b3fc3c17cfe6799ce5d8ebb`. For a later version, use Zenodo's **New version** on this record, so the concept DOI stays the same.
+
+## Preparing a deposit
 
 The repository hosts multiple results. Do **not** make this result's metadata the repository-wide release metadata.
 

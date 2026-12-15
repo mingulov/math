@@ -10,6 +10,13 @@ authors:
 repository-code: "https://github.com/mingulov/math"
 doi: "10.5281/zenodo.25244592"
 version: "offset-segments-v1"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25244591"
+    description: "Concept DOI: all versions of the Zenodo record"
+  - type: doi
+    value: "10.5281/zenodo.25244592"
+    description: "Version DOI: offset-segments-v1"
 license:
   - Apache-2.0
   - CC-BY-4.0

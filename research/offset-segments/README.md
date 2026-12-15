@@ -2,7 +2,7 @@
 
 **Denis Mingulov** · Independent Researcher · [ORCID](https://orcid.org/0009-0006-7509-2685) · December 2026 research preprint, not peer-reviewed
 
-[Read the paper](paper/offset.pdf) · [LaTeX and arXiv build](paper/) · [Prior-art audit](PRIOR-ART.md) · [Cite](CITATION.cff) · DOI [10.5281/zenodo.25244592](https://doi.org/10.5281/zenodo.25244592)
+[Read the paper](paper/offset.pdf) · [LaTeX and arXiv build](paper/) · [Prior-art audit](PRIOR-ART.md) · [Cite](CITATION.cff) · DOI [10.5281/zenodo.25244591](https://doi.org/10.5281/zenodo.25244591) (all versions; v1: [10.5281/zenodo.25244592](https://doi.org/10.5281/zenodo.25244592))
 
 Given a static array x and a query ([l,r), α), choose a **nonempty** subinterval of [l,r) maximizing the sum of x[i]−α. Return its score and endpoints. Break ties by shortest length, then earliest start. Offsets and input values may be arbitrary reals. All indices are zero-based, with exclusive right endpoints.
 
