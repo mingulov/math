@@ -1,5 +1,7 @@
 # Exact range-index model
 
+For the [native C++17 implementation and memory measurements](NATIVE.md), use `index.hpp`. This page describes the separate Python model of the paper’s layout.
+
 This is an independent, executable model of the compressed range index. [compact.py](compact.py) builds local Cartesian catalogs, merges the five sources in stable order, promotes the shallower of each pair, and discards the original real breakpoint lists after use. The final index keeps cumulative sums and **no explicit cascade keys or per-entry origin pointers**. [bits.py](bits.py) implements the variable-width streams, select delimiters, and the short-block rank/select scheme. The word layout is modeled, not hardware-optimized. Python heap overhead, bignums, reference counting, recursive calls and Fraction arithmetic do not measure the claimed RAM costs.
 
 ```sh

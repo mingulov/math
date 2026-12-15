@@ -21,6 +21,9 @@ bench/README.md
 bench/build-dominated.json
 bench/full.json
 bench/generate.py
+bench/native.cpp
+bench/native.json
+bench/native.py
 bench/official-san.json
 bench/official.json
 bench/official.py
@@ -91,10 +94,14 @@ paper/build.py
 paper/offset.pdf
 paper/offset.tex
 paper/references.bib
+range/NATIVE.md
 range/README.md
 range/bits.py
 range/compact.py
+range/index.hpp
+range/packed_bits.hpp
 tests/contest.py
+tests/native.cpp
 tests/range_index.py
 """.strip().splitlines()
 SHARED = (".github/workflows/offset-segments.yml", "LICENSE", "LICENSE-CC-BY-4.0")
