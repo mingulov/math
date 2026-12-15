@@ -62,14 +62,15 @@ alphabets.
 
 \begin{table}[t]
 \caption{Selected general-array bounds. The single-array rows use different
-output conventions, explained in the text. In the table, logarithms in
-bounds can be read as \(\lgp\), and \(1\le\tau\le\lceil\log n\rceil\)
-is an integer in the trade-off row for \(n\ge2\).}
+output conventions, explained in the text. Words here measure retained
+storage; Theorem~\ref{thm:range} additionally bounds peak construction
+space. Read logarithms as \(\lgp\), and take integer
+\(1\le\tau\le\lceil\log n\rceil\) in the trade-off row for \(n\ge2\).}
 \label{tab:prior}
 \centering\small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Setting and source & Construction & Words & Query\\
+Setting and source & Construction & Retained words & Query\\
 \midrule
 Whole, Sakai~\cite[Thm.~9]{sakai}
  & \(O(n\log^2 n)\) & \(O(n)\) & \(O(\log n)\)\\
@@ -80,6 +81,8 @@ Whole, Section~\ref{sec:block} (also follows from~\cite{beh})
 \midrule
 Range, Jo--K\"oppl~\cite[Thm.~8]{swat}, \cite[Thm.~7]{extended}
  & \(O(n\log^3 n)\) & \(O(n\log n)\) & \(O(\log^2 n)\)\\
+Range, explicit with linear local lists\(^{\dagger}\)
+ & \(O(n\log n)\) & \(O(n\log n)\) & \(O(\log^2 n)\)\\
 Range, Jo--K\"oppl~\cite[Thm.~13]{extended}
  & \(O(\tau n\log^2 n)\) & \(O(\tau n)\) & \(O(\tau n^{1/\tau}\log n)\)\\
 Range, Theorem~\ref{thm:range}
@@ -88,6 +91,9 @@ Range, Theorem~\ref{thm:range}
 \end{tabular}\par
 \smallskip
 \(\ ^*\)Using global length buckets and reusing scratch arrays, as in our implementation.
+\par
+\(\ ^{\dagger}\)Combine the query structure of~\cite[Theorem~7]{extended}
+with the linear block solver implied by~\cite{beh}.
 \end{table}
 
 \paragraph*{Related work and scope.}
@@ -736,8 +742,11 @@ retained space, peak space and query work are \(5632nL\), \(3776n\),
 bounds on a schedule, not measurements or native instruction counts.
 The RAM interpretation assumes unit-cost word operations and indexed
 updates, constant-time rank and select, and linear work and scratch
-per bit vector. The artifact separately sums a supplied builder's
-charges. It does not certify C++ or time Lean evaluation.
+per tape. The Lean tape uses a different rank/select layout from
+Lemma~\ref{lem:bits}. The theorem \texttt{RAM.range\_with\_builder}
+sums the actual tape-builder calls: charge a uniform
+\(k(M+1)\) work and scratch on \(M\) bits, and the conservative bound
+scales by \(1+k\). This does not certify C++ or time Lean evaluation.
 Fresh kernel replay passed. The axiom audit admitted only propositional
 extensionality, classical choice and quotient soundness.
 
@@ -782,6 +791,29 @@ Sakai-built total times were 17.19 and 25.20 ms at 1,024 queries, but
 80.86 and 49.83 ms at 32,768. The raw trials, retained bytes and peak RSS
 measurements, scan and exact differential controls, and paired
 break-even intervals are in \texttt{bench/CROSSOVER.md} and its data.
+
+\paragraph*{Optional guarded hybrid.}
+We also tested an opt-in implementation that chooses a sparse
+explicit index only after a word cap and an aggregate query bound
+pass. It computes a prefix, suffix and arbitrary-window maximum over
+canonical covers, using the local bisection ceilings as weights.
+On rejection the tentative arena is released before packed construction.
+The proof of these recurrences is in the artifact, along with separate
+charges for linear setup. Short windows bypass the cascade, a sole
+canonical block uses a single catalog, and optional root samples
+narrow the initial search. These changes do not enlarge the
+word-RAM asymptotic bounds; they do not verify the C++.
+At \(n=2^{20}\), the gate admitted the flat input and used
+10.25 MiB instead of the original packed 22.41 MiB. It also chose
+explicit for random input, retaining 17.14 rather than 32.54 MiB and
+reducing the mixed median query time from 18.77 to 3.40 microseconds.
+On notched it kept packing: the root-sample control added 0.94 MiB and reduced
+the mixed median query time from 20.93 to 13.86 microseconds
+relative to the packed shortcut control. These are paired
+single-host experiments, with workloads and limits in
+\texttt{range/HYBRID.md}, not a speed bound or a universal
+crossover.
+The native default and main theorem do not depend on this experiment.
 
 \paragraph*{Whole-array KOI application.}
 This task does not vary the interval. It uses an additive integer shift \(X=-\alpha\), with

@@ -364,3 +364,16 @@ import FormalResearch
 #print axioms FormalResearch.Discrete.Offset.Search.RAM.stage_reserve
 #print axioms FormalResearch.Discrete.Offset.Search.RAM.bills
 #print axioms FormalResearch.Discrete.Offset.Search.RAM.range_with_builder
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.span_zero
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.span_succ
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.certificate
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.bisect_width
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.binary_paid
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.sample_passes
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.sample_window
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.guarded_query
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.attempt_mass
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.attempt_transient
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.attempt_then_fallback
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.addons_counts
+#print axioms FormalResearch.Discrete.Offset.Search.Hybrid.account_addons

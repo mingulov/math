@@ -26,6 +26,9 @@ bench/crossover.json
 bench/crossover.py
 bench/crossover_spots.py
 bench/full.json
+bench/hybrid.cpp
+bench/hybrid.json
+bench/hybrid.py
 bench/generate.py
 bench/native.cpp
 bench/native.json
@@ -66,6 +69,7 @@ formal/FormalResearch/Discrete/OffsetDirectory.lean
 formal/FormalResearch/Discrete/OffsetEnvelope.lean
 formal/FormalResearch/Discrete/OffsetFinite.lean
 formal/FormalResearch/Discrete/OffsetHome.lean
+formal/FormalResearch/Discrete/OffsetHybridBudget.lean
 formal/FormalResearch/Discrete/OffsetIndex.lean
 formal/FormalResearch/Discrete/OffsetLengths.lean
 formal/FormalResearch/Discrete/OffsetLines.lean
@@ -122,13 +126,16 @@ paper/build.py
 paper/offset.pdf
 paper/offset.tex
 paper/references.bib
+range/HYBRID.md
 range/NATIVE.md
 range/README.md
 range/bits.py
 range/compact.py
+range/hybrid.hpp
 range/index.hpp
 range/packed_bits.hpp
 tests/contest.py
+tests/hybrid.cpp
 tests/native.cpp
 tests/range_baselines.cpp
 tests/range_index.py

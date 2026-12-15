@@ -45,6 +45,8 @@ an independently implemented Jo–Köppl v1 layout (two local builders)
 and a scan, see [range crossover measurements](../bench/CROSSOVER.md).
 These are separate from the original packed-versus-explicit trial archive.
 
+The separate [guarded hybrid](HYBRID.md) is opt-in. It does not change this API or the original benchmark.
+
 ## Reproduce
 
 From `research/offset-segments/`:

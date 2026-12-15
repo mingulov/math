@@ -27,6 +27,7 @@ Arbitrary query ranges need local catalogs at every scale. The interval length p
 * **[Range model](range/).** Exact Python implementation with packed bit streams, no stored real breakpoints after construction. A finite audit compared 909,840 answers, including endpoint ties, with independent enumeration and scans. Python's object sizes and timing do not measure theoretical RAM use.
 * **[Native range index](range/NATIVE.md).** Header-only GNU C++17 for signed 32-bit entries and rational prices, with a packed word layout and no stored activation keys. Returns the exact scaled score and both endpoints. Includes a comparison against explicit catalogs: the packed index saves space on dense examples, not on all inputs. This implementation is not verified by Lean.
 * **[Range crossover](bench/CROSSOVER.md).** Five C++ methods compared on the same ranges and scores, including independent Jo–Köppl v1 threshold trees with both a shared linear catalog builder and a Sakai-style deletion builder. The result is a workload-dependent time/space trade-off, not a practical claim that the packed index always beats Jo–Köppl.
+* **[Experimental hybrid](range/HYBRID.md).** Use explicit catalogs only within a capped payload and a proved aggregate probe bound, otherwise use packed. Independent short/one-block shortcuts and root samples are benchmarked separately. Opt-in only; the established index and theorem are unchanged.
 * **[KOI 2025 solvers](contest/).** Standalone [GNU C++17](contest/solve.cpp) and [Python 3](contest/solve.py) for whole-array scores. The judge shift is **X = −α**. The [editorial baseline](contest/editorial.cpp) is an independent implementation. All three matched the official 154 cases, 132,005,433 answers each, byte for byte. No online submission. [Raw measurements, limitations and commands](bench/).
 * **[Source map](PRIOR-ART.md).** Published and extended versions, problem variants, earlier geometric implications, exact model, related techniques and limits of the search.
 
@@ -38,8 +39,9 @@ From this result directory, on Linux x86-64 with GNU Make, g++ and Python 3 (tes
 make check                          # build solvers, small exact differential checks
 make sanitize                       # C++ AddressSanitizer and UndefinedBehaviorSanitizer
 python3 bench/report.py --check      # five archived run logs and 28 published rows
-make contest-full range-full native-full range-baselines-full  # generated audits
+make contest-full range-full native-full range-baselines-full hybrid-full  # generated audits
 python3 bench/crossover.py --replay --case 1048576 notched      # same range answers
+python3 bench/hybrid.py --report mixed                          # guarded index trial medians
 python3 bench/native.py --replay     # range benchmark answers, not historical timings
 python3 paper/build.py               # requires TeX; produces PDF and self-contained sources
 python3 artifact.py --archive        # checked ZIP of this result, two licenses and CI
