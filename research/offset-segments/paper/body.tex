@@ -704,45 +704,42 @@ records, which take words, not bits.
 
 \section{Methods, verification and limits}\label{sec:methods}
 
-The \href{https://github.com/mingulov/math/pull/1}{companion artifact}
-(directory \texttt{research/offset-segments}) contains the proof
-sources, an exact model of the packed layout, standalone whole-array
-solvers, test generators and run logs. The three forms of evidence
-have different scopes.
+The \href{https://github.com/mingulov/math/pull/2}{companion artifact}
+(\texttt{research/offset-segments}) includes Lean 4.33.0 proofs with
+a pinned Mathlib, a packed range model, solvers, tests and run logs.
 
 \paragraph*{Formal statements.}
-The Lean theorem \texttt{all\_offsets\_index} takes raw real entries as
-input. We use Lean 4.33.0 with a fixed Mathlib revision.
-For every \(n>0\) it proves the canonical answer against literal
-adjusted sums at every real offset, the exact change keys, at most
-\(n\) records, and binary search with at most
-\(\lfloor\log n\rfloor+1\) iterations of fuel. Its change array is
-stored in reverse key order. The formal bound \(25n\) counts named
-pass and stack iterations under a specified meter. It is not a bound
-on native instructions, bit cost, allocations, or the time taken
-by Lean. The conversion to linear RAM time assumes constant-time
-real arithmetic and indexing, including single-owner bucket updates.
+From raw entries and \(n>0\), \texttt{all\_offsets\_index} proves
+the canonical whole-array answer against literal adjusted sums at
+every real offset, the exact change keys, at most \(n\) records
+and at most \(\lfloor\log n\rfloor+1\) binary search iterations.
+It stores changes in reverse key order. The \(25n\) bound counts
+pass and stack iterations under a specified meter. Linear RAM time
+assumes constant-time real arithmetic and indexed access,
+including single-owner bucket updates.
 
-For ranges, \texttt{Search.Wire.range\_index} builds a finite index
-from the same input, before the query is known. It contains \(n+1\)
-real prefix sums, the height \(h\) and trees of Boolean lists. It
-returns the canonical interval and its exact score, proved against
-every nonempty competitor for all legal endpoints and all real prices.
-The query reads the two field streams, masks and directory directly;
-it does not first expand the key lists. In the formal construction a
-stable merge, rather than the heap order, resolves equal prices.
-Both orders preserve each input subsequence, and both pass each tied
-group in full.
+For ranges, \texttt{Search.Wire.range\_index} proves the canonical
+witness and score against every nonempty competitor for every legal
+range and real price. The logical image consists of Boolean lists,
+a height and \(n+1\) prefix sums. Its bit, directory and node bounds
+are as above; the root fuel is at most \(h+3\), with at most \(4h+1\)
+visits. Equal prices use a stable merge rather than the heap order;
+both preserve each input subsequence and pass each tie group in full.
 
-The theorem bounds the bit-list lengths as above, as well as the
-numbers of tree nodes and directory entries. The initial binary
-search has fuel at most \(h+3\) and at most \(4h+1\) nodes are visited.
-These are \emph{logical} bounds. The formalization does not establish
-the constant-time implementation of select, path addressing or field
-access, nor the full RAM time or space bounds. Lean's own checker
-replayed the proof modules in a fresh environment; a transitive audit
-of local declarations allowed only propositional extensionality,
-classical choice and quotient soundness.
+\texttt{Search.RAM.range\_index} refines this image to flat arrays.
+It checks the scatter into origin buckets, the depth-first build and
+live buffers, aligned storage including select exceptions, and the
+query through individual key probes, bridges, crossing reads and joins.
+For \(L=1+\lfloor\log n\rfloor\), the respective bounds on build work,
+retained space, peak space and query work are \(5632nL\), \(3776n\),
+\(6624n\) and \(1431L\) in the artifact's charged units. These are
+bounds on a schedule, not measurements or native instruction counts.
+The RAM interpretation assumes unit-cost word operations and indexed
+updates, constant-time rank and select, and linear work and scratch
+per bit vector. The artifact separately sums a supplied builder's
+charges. It does not certify C++ or time Lean evaluation.
+Fresh kernel replay passed. The axiom audit admitted only propositional
+extensionality, classical choice and quotient soundness.
 
 \paragraph*{Range experiments.}
 An exact Python model writes the bit fields, discards explicit keys
